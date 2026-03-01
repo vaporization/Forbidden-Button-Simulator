@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Forbidden Button Simulator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div>
+        <div class="title">FORBIDDEN BUTTON SIMULATOR</div>
+        <div class="subtitle">Do not press. Seriously. (This is a game.)</div>
+      </div>
+      <div class="right">
+        <label class="toggle">
+          <input id="safeMode" type="checkbox" />
+          <span>Safe Mode</span>
+        </label>
+        <button id="resetBtn" class="btn subtle" title="Wipe corruption & start over">Reset</button>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel center">
+        <div class="meter">
+          <div class="meterTop">
+            <div class="meterLabel">Reality Stability</div>
+            <div class="meterValue"><span id="stabilityText">100</span>%</div>
+          </div>
+          <div class="bar">
+            <div id="stabilityBar" class="barFill"></div>
+          </div>
+          <div class="hint" id="hintText">Everything is fine 🙂</div>
+        </div>
+
+        <div class="buttonWrap">
+          <button id="forbiddenBtn" class="forbidden" aria-label="Forbidden button">
+            DO NOT PRESS
+          </button>
+          <div class="pressCount">
+            Presses: <span id="pressCount">0</span>
+          </div>
+        </div>
+
+        <div class="mini">
+          <div class="miniCard">
+            <div class="miniLabel">Corruption</div>
+            <div class="miniValue" id="corruptionText">0</div>
+          </div>
+          <div class="miniCard">
+            <div class="miniLabel">Status</div>
+            <div class="miniValue" id="statusText">NORMAL</div>
+          </div>
+          <div class="miniCard">
+            <div class="miniLabel">Ending</div>
+            <div class="miniValue" id="endingText">NONE</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel log">
+        <div class="logHeader">
+          <div class="logTitle">Unsealed Log</div>
+          <button id="clearLogBtn" class="btn subtle">Clear Log</button>
+        </div>
+        <div id="logList" class="logList" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Popup container -->
+  <div id="popLayer" class="popLayer" aria-live="assertive"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
